@@ -378,7 +378,8 @@ class EditableGrid {
 		// format is encoded in utf-8 for use in PHPExcel
 		$unit = $info['unit'] ? @iconv($encoding, "utf-8//TRANSLIT", $info['unit']) : '';
 		$before =  $unit && $info['unit_before_number'] ? "\"$unit \"" : '';
-		$after = $unit && $info['unit_before_number'] ? '' : "\" $unit\"";
+		// the space stays outside the quotes: PhpSpreadsheet ignores quotes and treats a digit, '#', ',' or space followed by '%' as a percentage format, multiplying the value by 100
+		$after = $unit && $info['unit_before_number'] ? '' : ($unit ? " \"$unit\"" : "\" \"");
 
 		if ($precision == 0) return $before . '#,##0' . $after;
 		return $before . '#,##0.0' . self::repeat($precision - 1, $pattern) . $after;
